@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Skin studio",
+    "description": "Repaints the Web GUI with four bundled palettes (Rice paper, Neon, Graphite, Celadon — each with a light and a dark variant), your own picture, and an accent color. Also ships ambient motion: roaming glowing fish, a long school that crosses the window on an interval, click splashes, and a lure that bends the school's course toward the click. Open Settings > Skins (after Agent presets); the choice is stored in the profile and survives restarts."
+  }
+}
