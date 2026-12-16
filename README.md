@@ -1,0 +1,59 @@
+# skin-studio — 皮肤与环境动效插件 for DeepSeek Harness
+
+给 DSH Web GUI 换肤、换壁纸、加一点环境动效的客户端插件。入口在 **设置 → 皮肤**。
+
+## 功能
+
+- **皮肤**：四套内置配色（宣纸 / 霓虹 / 石墨 / 青瓷，各有浅色、深色两版），或用自己的图片做背景（可调背景浓度、主题色，明暗跟随「外观」设置）。
+- **侧栏壁纸**：单独给左侧栏一张图。
+- **界面表面壁纸**（共五行，各自可调透明度、可拖动取景）：
+  - 点选元素（点击界面上任意元素即可绑定）
+  - 输入框（自动定位输入框卡片）
+  - 气泡（`[data-message-bubble]`）
+  - 消息卡片（点选绑定后记住）
+  - 设置弹窗（自动定位设置面板）
+- **动效**：
+  - 发光的鱼在窗口里游动，避开消息列区域，从窗口边缘穿梭；
+  - 过一会儿有一群长条形的鱼群横穿窗口（数量、间隔可调）；
+  - 点击溅起水花，并把附近的鱼引过来；快速划过会让鱼受惊散开；
+  - 鱼的颜色适配日间/夜间（日间加深 + 白轮廓，夜间保持发光）；
+  - 壁纸视差：鼠标移动时壁纸轻微偏移（可在动效里关闭）。
+- **设置持久化**：状态存在 DSH 的 `~/.dsh/skin-studio-state.json`（Host 半通过同源路由 `/skin-studio-state` 读写；同时缓存到 localStorage，取较新的一份）。
+
+## 安装
+
+1. 把这个文件夹放到本地（例如 `D:\DSH\plugins\skin-studio`）；
+2. 在 DSH 里打开 **Plugins → Add plugin** 选择该文件夹（或让 agent 用 `plugin_manager` 的 `install_bundle` 指向此目录）；
+3. 刷新页面，在 **设置 → 皮肤** 看到它。
+
+## 文件
+
+| 文件 | 作用 |
+| --- | --- |
+| `client.js` | Client 半：设置页、壁纸、鱼、视差等全部界面与动效 |
+| `index.js` | Host 半：`/skin-studio-state` 状态路由 |
+| `package.json` | 包清单（DSH bundle 声明） |
+| `cordis.patch.yml` | 插件行声明 |
+| `icon.svg` | 图标 |
+| `locale/*.json` | 插件名称/描述 |
+
+## 说明 / Notes
+
+- 这是为 DeepSeek Harness Desktop 写的插件，依赖 DSH 的 Web GUI 内部结构（槽位、主题 token 与部分 CSS 类名）；DSH 大版本升级后某些选择器可能需要调整。
+- 插件从不调用 `theme.setTheme`，明暗始终跟随「外观」。
+
+---
+
+## English
+
+Skins, wallpapers and ambient motion for the DeepSeek Harness Web GUI. **Settings → Skins**.
+
+- Four bundled palettes (paper / neon / graphite / celadon, light + dark) or your own picture backdrop with strength and accent tint.
+- Separate sidebar wallpaper.
+- Per-surface wallpapers with opacity, drag-to-frame and zoom: picked element, input box, bubble, message card, settings dialog.
+- Motion: glowing fish that avoid the transcript area, a passing fish school, click splashes, a click lure and a startle scatter; fish adapt to light/dark; optional pointer parallax for the wallpaper.
+- State persists in `~/.dsh/skin-studio-state.json` via the Host route `/skin-studio-state` (plus a localStorage cache).
+
+Install: put the folder somewhere local, then **Plugins → Add plugin** (or `plugin_manager.install_bundle` with this directory), and refresh.
+
+Requires DeepSeek Harness Desktop. It hooks into DSH's Web GUI slots and a few CSS selectors, so a major DSH upgrade may require selector tweaks.
